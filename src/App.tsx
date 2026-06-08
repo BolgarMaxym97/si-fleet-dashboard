@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { useVehicles } from './api/useVehicles';
+import { useAssistant } from './api/useAssistant';
 import { VehicleList } from './components/VehicleList';
 import { VehicleMap } from './components/VehicleMap';
+import { AssistantChat } from './components/AssistantChat';
 import './App.css';
 
 function App() {
   const { data: vehicles = [], isError, isLoading } = useVehicles();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const assistant = useAssistant();
 
   return (
     <div className="layout">
@@ -28,6 +32,11 @@ function App() {
           onSelect={setSelectedId}
         />
       </main>
+      <AssistantChat
+        open={chatOpen}
+        onToggle={() => setChatOpen((o) => !o)}
+        {...assistant}
+      />
     </div>
   );
 }
