@@ -1,0 +1,110 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Left panel — 1/4 of the screen. */
+.vehicle-list {
+  width: 25%;
+  min-width: 240px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.vehicle-list__header {
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vehicle-list__count {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+.vehicle-list__empty {
+  padding: 16px;
+  color: #94a3b8;
+}
+
+.vehicle-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.vehicle-row {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.vehicle-row:hover {
+  background: #eff6ff;
+}
+
+.vehicle-row--selected {
+  background: #dbeafe;
+  box-shadow: inset 3px 0 0 #e11d48;
+}
+
+.vehicle-row__id {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.vehicle-row__meta {
+  font-size: 13px;
+  color: #475569;
+}
+
+.vehicle-row__time {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Right panel — 3/4 of the screen. */
+.map-pane {
+  flex: 1;
+  position: relative;
+}
+
+.map {
+  height: 100%;
+  width: 100%;
+}
+
+.banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #1e293b;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.banner--error {
+  background: #b91c1c;
+}
